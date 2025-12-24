@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Christmas Art Web</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="intro">
+  <div id="snowIcon">❄</div>
+  <div id="hint">Click vào icon để bắt đầu</div>
+</div>
+
+<div id="scene">
+  <div id="background"></div>
+  <canvas id="snow"></canvas>
+
+  <div id="character-container">
+    <div class="greeting-text">Giáng Sinh Vui Vẻ Nhé <3</div>
+    
+    <div class="char-wrapper">
+        <img src="assets/character/char.png" alt="Character" id="charImg">
+        <div id="small-card-btn">
+            <div class="mini-card">✉</div>
+            <div class="pulse-ring"></div>
+        </div>
+    </div>
+  </div>
+
+  <div id="card-overlay">
+    <div id="opened-card">
+        <div id="close-card">×</div>
+        <div id="card-content">
+            <h2 class="hidden-item" style="font-family: 'Dancing Script', cursive; color: #c0392b;">Merry Christmas!</h2>
+            <div class="divider hidden-item"></div>
+            <p class="card-text hidden-item">
+                Thân gửi cho người quan trọng của Vkhoa<br><br>
+                Chúc babi Mthu có một mùa Giáng Sinh ấm áp hạnh phúc bên gia đình và những người bạn thân yêu của Mthu nhé^^. Mong sao cho mọi tiêu cực sẽ mau tan biến và niềm vui sẽ đến với Mthu trong mùa Giáng Sinh lần này. Có nhớ ai thì cứ mạnh dạn nói cho người ta biết nha! Có khi người ta cũng đang chờ nghe điều đó từ Mthu đó.<br><br> 
+                I wish you have a wonderful Christmas! Bái bai và hy vọng tương lai còn có cơ hội chuyện trò và gặp lại Mthu, Vkhoa xin phép tạm biệt Mthu tại đây nha, Vkhoa sẽ không còn làm phiền đến Mthu nữa. Nếu tương lai không còn ai chơi với Mthu nữa thì Vkhoa vẫn sẽ chờ Mthu ở đây! See yah~ Tiếp tục vui vẻ bên người Mthu quý nha<333
+            </p>
+        </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

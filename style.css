@@ -1,0 +1,129 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: black; overflow: hidden; font-family: 'Arial', sans-serif; width: 100vw; height: 100vh; }
+
+/* ===== INTRO ===== */
+#intro {
+  position: fixed; inset: 0; background: black;
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  z-index: 999; transition: opacity 1.5s ease;
+}
+
+#snowIcon { font-size: 80px; color: white; cursor: pointer; user-select: none; }
+#hint { margin-top: 20px; font-size: 18px; color: white; text-shadow: 0 0 10px rgba(255,255,255,0.8); }
+
+@keyframes shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
+}
+#snowIcon.melt { animation: melt 0.8s forwards; }
+@keyframes melt { 0% { transform: scale(1); } 100% { transform: scale(4); opacity: 0; } }
+
+/* ===== SCENE ===== */
+#scene {
+  position: fixed; inset: 0; opacity: 0;
+  transition: opacity 2s ease; z-index: 1;
+  display: flex; justify-content: center; align-items: flex-end; /* Căn dưới đáy màn hình */
+}
+
+#background {
+  position: absolute; inset: 0;
+  background: url("assets/bg.png") center/cover no-repeat;
+  z-index: -1;
+}
+
+canvas { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+
+/* ===== NHÂN VẬT (Responsive) ===== */
+#character-container {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 2vh;
+  transform: translateY(100vh); /* Bay từ dưới lên hoặc sửa lại theo ý bạn */
+  transition: all 3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#scene.active #character-container {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.greeting-text {
+    font-family: 'Dancing Script', cursive;
+    color: #ffdf00;
+    font-size: clamp(1.8rem, 7vw, 3.5rem); /* Tự co giãn chữ */
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.char-wrapper { position: relative; display: inline-block; }
+
+#charImg {
+  height: 70vh; /* Giới hạn chiều cao để không bị tràn màn hình điện thoại */
+  width: auto;
+  max-width: 95vw;
+  display: block;
+}
+
+/* THIỆP NHỎ */
+#small-card-btn {
+  position: absolute;
+  top: 60%; 
+  left: 65%;
+  cursor: pointer; z-index: 15;
+}
+
+.mini-card {
+  background: white; padding: 8px 15px; border-radius: 5px; font-size: 25px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+  animation: floatCard 3s infinite ease-in-out;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.pulse-ring {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  width: 50px; height: 50px; border: 3px solid gold; border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(2); opacity: 0; } }
+
+/* ===== THIỆP LỚN ===== */
+#card-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+  display: flex; justify-content: center; align-items: center;
+  z-index: 1000; opacity: 0; pointer-events: none; transition: 0.6s;
+}
+#card-overlay.show { opacity: 1; pointer-events: auto; }
+
+#opened-card {
+  background: #fffaf0; padding: 25px; border-radius: 10px; 
+  width: 90%; max-width: 450px; max-height: 85vh; overflow-y: auto; /* Cho phép cuộn thiệp nếu nội dung quá dài */
+  text-align: center; border: 5px solid #c0392b; position: relative;
+  transform: scale(0.5); transition: 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#card-overlay.show #opened-card { transform: scale(1); }
+#close-card { position: absolute; top: 5px; right: 15px; font-size: 30px; cursor: pointer; color: #aaa; }
+
+.hidden-item { opacity: 0; transform: translateY(20px); transition: 0.8s ease; }
+.hidden-item.reveal { opacity: 1; transform: translateY(0); }
+.divider { height: 2px; background: #c0392b; margin: 15px auto; width: 60%; }
+.card-text { font-size: 1rem; color: #333; line-height: 1.5; text-align: justify; }
+
+/* Mobile Adjustment */
+@media (max-width: 480px) {
+    #charImg { height: 60vh; }
+    .card-text { font-size: 0.9rem; }
+    #small-card-btn { top: 62%; left: 68%; }
+}
